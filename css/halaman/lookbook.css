@@ -1,0 +1,59 @@
+/* Hanya untuk #lookbook. Awali setiap pemilih dengan [data-halaman="lookbook"]. */
+@layer halaman {
+  [data-halaman="lookbook"] .look-pembuka { display: grid; gap: .75rem; padding-block: 2rem; }
+
+  /* HP. Terik: jam di atas fotonya. Teduh: jam di bawah fotonya. */
+  [data-halaman="lookbook"] .look { display: grid; gap: 1.25rem; padding-block: 3rem; }
+  [data-halaman="lookbook"] .look[data-suhu="teduh"] { padding-top: 0; }
+  [data-halaman="lookbook"] .look[data-suhu="teduh"] .look-foto { order: -1; }
+  [data-halaman="lookbook"] .look > .judul { padding-inline: var(--tepi); }
+  [data-halaman="lookbook"] .look-jam { font-size: min(4.5rem, 20vw); line-height: .85; margin-left: -.03em; font-variant-numeric: tabular-nums; }
+  [data-halaman="lookbook"] [data-suhu="teduh"] .look-jam { margin-left: 0; font-size: 8rem; line-height: .8; padding-top: .5rem; }
+  [data-halaman="lookbook"] .look .bingkai { aspect-ratio: 2 / 3; }
+  [data-halaman="lookbook"] .lebar .bingkai { aspect-ratio: 1800 / 1519; }
+  [data-halaman="lookbook"] .look-teks { display: grid; gap: .5rem; padding-inline: var(--tepi); }
+  [data-halaman="lookbook"] .look-teks li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+  /* Keluar dari gedung: jarak supaya fotonya tidak menempel ke bidang sebelumnya */
+  [data-halaman="lookbook"] .look-penutup { display: grid; justify-items: start; gap: 1.5rem; padding-block: var(--bagian); }
+
+  @media (max-width: 59.99rem) {
+    [data-halaman="lookbook"] .sela-kanan .look-foto { margin-right: 25%; }
+    [data-halaman="lookbook"] .sela-kiri .look-foto { margin-left: 25%; }
+    [data-halaman="lookbook"] .look[data-suhu="teduh"]:is(.sela-kanan, .sela-kiri) { padding-top: 3rem; }
+  }
+
+  @media (min-width: 60rem) {
+    [data-halaman="lookbook"] .look-pembuka { grid-template-columns: 9fr 3fr; align-items: end; padding-block: 4rem 3rem; }
+    /* Grid 12 kolom, paling lebar --lebar-isi di tengah: di layar 1920 susunannya sama dengan di 1440, hanya warnanya yang melebar.
+       Jam di atas kotak sewarna bagiannya, menggigit satu kolom foto. Lebarnya dihitung dari angkanya (huruf tabular) supaya
+       kalimat di bawahnya mulai di garis yang sama. */
+    [data-halaman="lookbook"] .look { --huruf-jam: min(8vw, 7.2rem); --isi-jam: 1.5rem; --lebar-jam: calc(var(--huruf-jam) * 4.3 + 2 * var(--isi-jam));
+      grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 5rem auto 1fr; gap: 0; padding-block: 0; padding-inline: max(0px, (100% - var(--lebar-isi)) / 2); }
+    /* Panas berkumpul di atas, dingin mengendap di bawah */
+    [data-halaman="lookbook"] .look[data-suhu="teduh"] { --huruf-jam: min(20vw, 18rem); --isi-jam: 2rem; --lebar-jam: calc(var(--huruf-jam) * 1.66 + 2 * var(--isi-jam)); grid-template-rows: 1fr auto minmax(14rem, auto); padding-top: 0; }
+    [data-halaman="lookbook"] .look-foto { grid-row: 1 / -1; }
+    [data-halaman="lookbook"] .look > .judul { z-index: 1; grid-row: 2; padding: 1.5rem var(--isi-jam); background: var(--latar); }
+    [data-halaman="lookbook"] .look > .look-jam { width: var(--lebar-jam); margin: 0; font-size: var(--huruf-jam); }
+    [data-halaman="lookbook"] .look[data-suhu="teduh"] > .judul { padding-bottom: 1rem; }
+    [data-halaman="lookbook"] .look-teks { grid-row: 3; align-content: start; gap: 1rem; padding: 1.5rem; }
+    [data-halaman="lookbook"] .look-teks p { max-width: 22rem; }
+
+    [data-halaman="lookbook"] .kanan .look-foto { grid-column: 7 / -1; }
+    [data-halaman="lookbook"] .kanan > :is(.judul, .look-teks) { grid-column: 2 / 8; justify-self: end; }
+    [data-halaman="lookbook"] .kanan .look-teks { width: var(--lebar-jam); padding-inline: var(--isi-jam) calc(100% / 6 + 1rem); }
+    [data-halaman="lookbook"] .kiri .look-foto { grid-column: 1 / 7; }
+    [data-halaman="lookbook"] .kiri > .judul { grid-column: 6 / 12; justify-self: start; }
+    [data-halaman="lookbook"] .kiri .look-teks { grid-column: 7 / 12; }
+    [data-halaman="lookbook"] .tengah .look-foto { grid-column: 4 / 10; }
+    [data-halaman="lookbook"] .tengah > .judul { grid-column: 1 / 6; justify-self: end; }
+    [data-halaman="lookbook"] .tengah .look-teks { grid-column: 10 / 13; align-content: end; padding-bottom: 5rem; }
+
+    [data-halaman="lookbook"] .look.lebar { grid-template-rows: 5rem auto 1fr; padding-inline: 0; }
+    [data-halaman="lookbook"] .lebar .look-foto { grid-column: 1 / -1; }
+    [data-halaman="lookbook"] .lebar .bingkai { aspect-ratio: auto; height: min(60rem, 100svh); }
+    [data-halaman="lookbook"] .lebar .bingkai > * { object-position: 50% 8%; }
+    /* Satu kotak: jam dan keterangannya sama lebar, menempel ke tepi kanan supaya tidak menutup orangnya */
+    [data-halaman="lookbook"] .lebar > :is(.judul, .look-teks) { grid-column: 7 / 13; justify-self: end; width: var(--lebar-jam); }
+    [data-halaman="lookbook"] .lebar .look-teks { z-index: 1; align-self: start; background: var(--latar); padding-top: 0; }
+  }
+}

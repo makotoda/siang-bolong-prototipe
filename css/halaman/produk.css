@@ -1,0 +1,45 @@
+/* Hanya untuk #produk. Awali setiap pemilih dengan [data-halaman="produk"]. */
+@layer halaman {
+  [data-halaman="produk"] .galeri { position: relative; }
+  [data-halaman="produk"] .galeri-geser { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  [data-halaman="produk"] .galeri-geser .bingkai { flex: 0 0 94%; scroll-snap-align: start; }
+  [data-halaman="produk"] .galeri-geser .bingkai:last-child { scroll-snap-align: end; }
+  [data-halaman="produk"] .galeri-geser .bingkai:only-child { flex-basis: 100%; }
+  [data-halaman="produk"] .galeri-geser:focus-visible { outline-offset: -6px; }
+  [data-halaman="produk"] .galeri-nomor { position: absolute; right: calc(6% + .75rem); bottom: .75rem; padding: .3rem .5rem; background: var(--kapur); color: var(--aspal); font: 600 var(--teks-kecil)/1 var(--huruf-judul); font-variant-numeric: tabular-nums; }
+
+  [data-halaman="produk"] .beli { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem var(--tepi) 0; }
+  [data-halaman="produk"] .beli-atas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; } /* harga turun sendiri bila tidak muat */
+  [data-halaman="produk"] .nama { font-size: 1.75rem; }
+  [data-halaman="produk"] .nama.panjang { flex-basis: 100%; font-size: 1.375rem; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.15; }
+  [data-halaman="produk"] .beli-atas .harga { font-size: 1.375rem; line-height: 1.2; }
+  [data-halaman="produk"] .deskripsi { flex-basis: 100%; margin-top: .75rem; max-width: var(--lebar-baca); }
+  [data-halaman="produk"] .habis-semua b { margin-right: .5rem; font: 700 1rem/1.3 var(--huruf-judul); }
+  [data-halaman="produk"] .janji { padding-top: 1rem; border-top: 1px solid var(--garis); }
+  [data-halaman="produk"] .rincian { padding: 1.5rem var(--tepi) 0; }
+  [data-halaman="produk"] .lipatan-isi p + p { margin-top: .75rem; }
+  [data-halaman="produk"] .lain { padding-block: var(--bagian); }
+  [data-halaman="produk"] .lain h2 { margin-bottom: 1.25rem; }
+  [data-halaman="produk"] .dialog-isi caption b { font-size: var(--judul-4); }
+  [data-halaman="produk"] .dialog-isi > .cara-ukur { margin-block: 1.5rem 1rem; }
+
+  [data-halaman="produk"] [data-suhu="teduh"] .nama:not(.panjang) { font-size: 3.5rem; line-height: .9; }
+
+  /* Ruang bilah gulir di samping dialog ikut gelap: di luar jangkauan ::backdrop, warnanya disamakan */
+  html:has([data-halaman="produk"] dialog:modal) { background: color-mix(in srgb, var(--aspal) 60%, var(--kapur)); }
+  html:has([data-halaman="produk"] [data-suhu="teduh"] dialog:modal) { background: color-mix(in srgb, var(--aspal) 60%, var(--rimbun)); }
+
+  @media (min-width: 60rem) {
+    [data-halaman="produk"] .produk { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; grid-template-rows: auto 1fr; gap: 0 3rem; padding-right: var(--tepi-isi); }
+    [data-halaman="produk"] .galeri-geser { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sela); overflow: visible; }
+    [data-halaman="produk"] .galeri-geser .bingkai:last-child:nth-child(odd) { grid-column: 1 / -1; } /* satu foto, atau yang tersisa sendirian */
+    [data-halaman="produk"] .galeri-nomor { display: none; }
+    [data-halaman="produk"] .beli { grid-area: 1 / 2 / 3; position: sticky; top: var(--tinggi-kepala); align-self: start; padding: 2.5rem 0; gap: 1.5rem; }
+    [data-halaman="produk"] .nama { font-size: 2.5rem; }
+    [data-halaman="produk"] .nama.panjang { font-size: 1.75rem; }
+    [data-halaman="produk"] [data-suhu="teduh"] .nama:not(.panjang) { font-size: 5rem; }
+    [data-halaman="produk"] .rincian { padding: 3rem 0 0 var(--tepi); }
+    [data-halaman="produk"] .lain { display: grid; grid-template-columns: 5fr 7fr; gap: var(--sela); }
+    [data-halaman="produk"] .lain h2 { margin: 0; }
+  }
+}

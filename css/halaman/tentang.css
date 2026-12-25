@@ -1,0 +1,57 @@
+/* Hanya untuk #tentang. HP: foto 75% layar masuk dari sisi yang bergantian. Desktop: 12 kolom, tulisan mulai kolom 3,
+   dan foto yang masuk dari kiri mendorongnya ke kolom 7. */
+@layer halaman {
+  [data-halaman="tentang"] {
+    .tentang-atas { display: grid; justify-items: start; gap: 1.25rem; padding-block: 2rem 1.5rem; }
+    .cerita { display: grid; gap: 1.5rem; padding-bottom: var(--bagian); }
+    .cerita-teks { display: grid; gap: 1.25rem; }
+    & figcaption { padding-top: .5rem; }
+
+    [data-bagian="tentang-nama"] figure { margin: 0 25% 0 calc(var(--tepi) * -1); }
+    [data-bagian="tentang-nama"] figcaption { padding-left: var(--tepi); }
+    [data-bagian="tentang-cara"] figure { margin: 0 calc(var(--tepi) * -1) 0 25%; }
+
+    /* Soal AC: bidang dan fotonya selebar layar, jadi tepinya di tulisan. Di desktop judulnya mengendap di dasar. */
+    [data-bagian="tentang-kain"] { gap: 2rem; padding: 0 0 2.5rem; }
+    [data-bagian="tentang-kain"] .cerita-teks { padding-inline: var(--tepi-isi); }
+    [data-bagian="tentang-kain"] figure { --rasio-foto: 3 / 2; }
+    [data-bagian="tentang-kain"] figcaption { padding-inline: var(--tepi-isi); }
+    [data-bagian="tentang-kain"] .judul { font-size: min(8rem, 33vw); line-height: .85; }
+
+    [data-suhu] + .cerita { padding-top: var(--bagian); }
+    .cerita-aksi { display: grid; gap: .5rem; padding-top: .75rem; }
+
+    @media (min-width: 40rem) and (max-width: 59.99rem) {
+      .cerita figure { max-width: 26rem; } [data-bagian="tentang-kain"] figure { max-width: none; }
+      [data-bagian="tentang-cara"] figure { margin-left: auto; width: 100%; }
+      .cerita-aksi { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 60rem) {
+      .tentang-atas { gap: 1.5rem; padding-block: 4rem 3rem; }
+      .cerita { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sela); }
+      .cerita-teks { grid-column: 3 / -1; gap: 2rem; align-content: start; }
+      .cerita figure { grid-row: 1; }
+
+      [data-bagian="tentang-nama"] figure { grid-column: 1 / 7; margin-right: 0; }
+      [data-bagian="tentang-nama"] .cerita-teks { grid-column: 7 / -1; padding-left: 1.5rem; }
+      [data-bagian="tentang-nama"] .judul { font-size: min(3.75rem, 4.2vw); }
+
+      [data-bagian="tentang-cara"] figure { grid-column: 9 / -1; margin-left: 0; }
+      [data-bagian="tentang-cara"] .cerita-teks { grid-column: 3 / 9; grid-row: 1; align-self: end; padding-right: 1.5rem; }
+      [data-bagian="tentang-cara"] .judul { font-size: min(3.75rem, 4.2vw); }
+
+      [data-bagian="tentang-kain"] { gap: 3.5rem var(--sela); padding-bottom: 2.5rem; }
+      [data-bagian="tentang-kain"] figure { grid-column: 1 / -1; --rasio-foto: 21 / 9; }
+      [data-bagian="tentang-kain"] .cerita-teks { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sela); align-items: end; }
+      [data-bagian="tentang-kain"] .judul { grid-column: 1 / 7; font-size: min(17rem, 18.5vw); line-height: .8; }
+      [data-bagian="tentang-kain"] .baca { grid-column: 7 / -1; }
+      .cerita-aksi { display: flex; gap: 1rem; padding-top: 1rem; }
+    }
+    /* Isi berhenti melebar di 90rem: foto sejajar logo dan ujung menu, tidak lagi masuk dari tepi layar */
+    @media (min-width: 90.01rem) {
+      [data-bagian="tentang-nama"] figure { margin-left: 0; }
+      [data-bagian="tentang-nama"] figcaption { padding-left: 0; }
+      [data-bagian="tentang-cara"] figure { margin-right: 0; }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+/* Hanya untuk #pesanan. Awali setiap pemilih dengan [data-halaman="pesanan"]. */
+@layer halaman {
+  [data-halaman="pesanan"] .pesanan { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2rem var(--tepi-isi) var(--bagian); }
+  [data-halaman="pesanan"] .kepala-pesanan { display: grid; gap: .5rem; }
+  [data-halaman="pesanan"] .kabar-status { display: grid; gap: .75rem; margin-top: 1rem; max-width: var(--lebar-baca); font-size: var(--teks-besar); line-height: 1.4; }
+
+  [data-halaman="pesanan"] .bayar { display: grid; gap: .5rem; margin: 1.5rem calc(var(--tepi-isi) * -1) 0; padding: 1.5rem var(--tepi-isi) 1.75rem; }
+  [data-halaman="pesanan"] .total { font: 800 min(2.75rem, 12vw)/1.1 var(--huruf-judul); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+  [data-halaman="pesanan"] .salin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; font: 600 1rem/1.3 var(--huruf-judul); font-variant-numeric: tabular-nums; }
+  [data-halaman="pesanan"] .salin.redup-teks span { color: var(--teks-redup); }
+  [data-halaman="pesanan"] .salin.angka span { font-size: 1.75rem; font-weight: 800; }
+  [data-halaman="pesanan"] .rekening { margin-top: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--garis); }
+  [data-halaman="pesanan"] .batas { margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--garis); font: 700 1rem/1.4 var(--huruf-judul); }
+  [data-halaman="pesanan"] .resi { margin-top: .5rem; padding-block: 1rem .5rem; border-block: 1px solid var(--garis); }
+
+  [data-halaman="pesanan"] .qris { display: flex; flex-wrap: wrap; align-items: start; gap: 1.5rem 2rem; } /* kode dan total bersebelahan hanya bila keduanya muat */
+  [data-halaman="pesanan"] .qris > div { display: grid; align-content: start; flex: 1 1 17rem; gap: .75rem; }
+  [data-halaman="pesanan"] .kode-qris { display: flex; flex: 0 1 22rem; align-items: flex-end; aspect-ratio: 1; padding: .75rem; border: 1px solid var(--garis-isian); background: var(--kapur); color: var(--aspal); font: 600 var(--teks-kecil)/1.3 var(--huruf-judul); }
+
+  [data-halaman="pesanan"] .kirim-wa { display: grid; justify-items: start; gap: .75rem; margin-top: 1.5rem; }
+  [data-halaman="pesanan"] .kirim-wa > p { max-width: var(--lebar-baca); }
+  [data-halaman="pesanan"] .aksi { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; }
+  [data-halaman="pesanan"] .wa-gagal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
+  [data-halaman="pesanan"] .pesan { margin-top: 2.25rem; }
+  [data-halaman="pesanan"] .pesan pre { padding: 1rem; border: 1px solid var(--garis-isian); font-size: .9375rem; }
+
+  [data-halaman="pesanan"] .isi-pesanan { margin-top: 3rem; }
+  [data-halaman="pesanan"] :is(.isi-pesanan, .pesan) h2 { margin-bottom: 1rem; font-size: 1.375rem; font-weight: 800; }
+  [data-halaman="pesanan"] .isi-pesanan h2 ~ h2 { margin-top: 2.25rem; }
+  [data-halaman="pesanan"] .isi-pesanan dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; padding-top: 1rem; font: 500 1rem/1.35 var(--huruf-judul); font-variant-numeric: tabular-nums; }
+  [data-halaman="pesanan"] .isi-pesanan dd { text-align: right; }
+  [data-halaman="pesanan"] .isi-pesanan small { display: block; font-size: var(--teks-kecil); color: var(--teks-redup); }
+  [data-halaman="pesanan"] .isi-pesanan .besar { margin-top: .35rem; padding-top: .75rem; border-top: 1px solid var(--garis); font-size: 1.375rem; font-weight: 800; }
+  [data-halaman="pesanan"] .isi-pesanan dt.besar { margin-right: -1rem; }
+  [data-halaman="pesanan"] .alamat { white-space: pre-line; }
+  [data-halaman="pesanan"] .keadaan .nomor { width: 100%; }
+
+  @media (min-width: 60rem) {
+    [data-halaman="pesanan"] .pesanan { grid-template-columns: 7fr 5fr; grid-template-rows: auto auto 1fr; gap: 0 5rem; padding-top: 3.5rem; }
+    [data-halaman="pesanan"] h1.panjang { font-size: min(var(--judul-1-panjang), 6.2vw); } /* "kedaluwarsa" utuh di 960 */
+    [data-halaman="pesanan"] .bayar { margin: 2rem 0 0; padding: 2rem; }
+    [data-halaman="pesanan"] .salin { justify-content: flex-start; }
+    [data-halaman="pesanan"] .total { font-size: min(4rem, 5vw); } /* total jutaan muat di kolomnya mulai 960 */
+    [data-halaman="pesanan"] .kode-qris { flex-basis: 17.5rem; }
+    [data-halaman="pesanan"] .qris .total { font-size: 2.75rem; }
+    [data-halaman="pesanan"] .pesan { margin-top: .75rem; }
+    [data-halaman="pesanan"] .pesan h2 { display: none; } /* tepat di bawah "Salin pesan", tidak perlu judul */
+    [data-halaman="pesanan"] .isi-pesanan { grid-area: 1 / 2 / 4; margin-top: .75rem; }
+    [data-halaman="pesanan"] .kirim-wa .tombol { min-width: 21rem; }
+    [data-halaman="pesanan"] .aksi .tombol { min-width: 17rem; }
+  }
+}

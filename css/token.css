@@ -1,0 +1,133 @@
+/* Satu tempat untuk warna, huruf, jarak. Berkas pertama yang dimuat.
+   Urutan lapis menentukan siapa menang; urutan <link> dan kekhususan pemilih antar lapis tidak berpengaruh.
+   Alasan tiap nilai: docs/ARAH-DESAIN.md bagian 3 sampai 6. */
+@layer token, dasar, bagian, kerangka, halaman, admin;
+
+@layer token {
+  :root {
+    /* Warna mentah. Halaman memakai warna peran di bawah, bukan ini, kecuali disebut di ARAH-DESAIN.md. */
+    --kapur: #F5F7F4;    /* tembok kena matahari: latar halaman */
+    --tembok: #D3D5D0;   /* dinding pada semua foto barang: ruang foto sebelum termuat */
+    --marka: #FFC81A;    /* marka jalan: matahari, dan aksi di tempat teduh */
+    --aspal: #15191B;    /* teks dan aksi di tempat terik */
+    --rimbun: #0E2B1E;   /* bayangan di balik daun: latar teduh */
+    --rimbun-muda: #1C4030;
+    --genteng: #9C3216;  /* dari rok bata: habis, sisa sedikit, galat. Bukan hiasan */
+
+    /* Warna peran, keadaan terik (bawaan) */
+    --latar: var(--kapur);
+    --teks: var(--aspal);
+    --teks-redup: #4F5855;
+    --garis: #C4CAC5;        /* pemisah saja */
+    --garis-isian: #7C8581;  /* tepi isian dan kotak ukuran, minimal 3:1 */
+    --aksi: var(--aspal);
+    --aksi-teks: var(--kapur);
+    --peringatan: var(--genteng);
+    --fokus: var(--aspal);
+
+    /* Huruf */
+    --huruf-judul: 'Anybody', 'Arial Narrow', sans-serif;  /* judul, harga, tombol, label */
+    --huruf-isi: 'Literata', Georgia, serif;               /* kalimat */
+    --lebar-terik: 150%;  /* memuai */
+    --lebar-biasa: 100%;
+    --lebar-teduh: 50%;   /* menyusut */
+    --lebar-judul: var(--lebar-terik);
+    --lebar-judul-kecil: var(--lebar-terik); /* judul di bawah 40px: 50% tidak terbaca sekecil itu */
+    --tebal-judul-kecil: 800;
+    --lebar-sentuh: 125%;                    /* tombol saat kursor di atasnya */
+    --renggang-judul: -.025em;
+
+    --teks-kecil: .875rem;   /* 14, terkecil di toko */
+    --teks-isi: 1rem;        /* 16, desktop 17 */
+    --teks-besar: 1.1875rem; /* 19, kalimat pembuka */
+    --judul-4: 1.125rem;                               /* 18 */
+    --judul-3: clamp(1.375rem, 1.2rem + .8vw, 2rem);   /* 22 sampai 32, memakai --lebar-judul-kecil */
+    --judul-2: clamp(1.75rem, 8.2vw, 2rem);            /* 28 sampai 32, desktop sampai 68 */
+    --judul-1: clamp(2rem, 10.4vw, 2.75rem);           /* 32 sampai 44, desktop sampai 108 */
+    --judul-1-panjang: clamp(1.625rem, 8.2vw, 2.75rem);/* ada kata 10 huruf ke atas */
+    --baris-isi: 1.55;
+    --baris-judul: 1;
+
+    /* Jarak: kelipatan 4 */
+    --jarak-1: .25rem; --jarak-2: .5rem; --jarak-3: .75rem; --jarak-4: 1rem;
+    --jarak-5: 1.5rem; --jarak-6: 2rem;  --jarak-7: 3rem;   --jarak-8: 4.5rem; --jarak-9: 7rem;
+    --tepi: 1rem;      /* tepi halaman */
+    --sela: .5rem;     /* sela grid */
+    --bagian: 4.5rem;  /* jarak antar bagian */
+    --lebar-isi: 90rem;
+    --lebar-baca: 34rem;
+    --sentuh: 2.75rem; /* 44px */
+    --rasio-foto: 4 / 5;
+
+    /* Gerak */
+    --cepat: .18s;
+    --sedang: .32s;
+    --memuai: .9s;
+    --lengkung: cubic-bezier(.2, .7, .1, 1);
+  }
+
+  @media (min-width: 60rem) {
+    :root {
+      --teks-isi: 1.0625rem; --teks-besar: 1.375rem;
+      --tepi: 2.5rem; --sela: 1rem; --bagian: 8rem;
+      --judul-2: clamp(2.75rem, 1.2rem + 3.4vw, 4.25rem);
+      --judul-1: clamp(4rem, 1.4rem + 5.6vw, 6.75rem);
+      --judul-1-panjang: clamp(3.25rem, 1.2rem + 4.6vw, 5.5rem);
+    }
+  }
+
+  /* Bidang marka: hanya hero beranda, menu HP, dan penanda contoh. */
+  [data-suhu="marka"] { --latar: var(--marka); --teks: var(--aspal); --teks-redup: var(--aspal); background: var(--latar); color: var(--teks); }
+
+  /* Pasang data-suhu="teduh" pada bagian atau halaman mana pun. Semua isinya ikut berganti warna dan lebar huruf. */
+  [data-suhu="teduh"] {
+    --latar: var(--rimbun);
+    --teks: var(--kapur);
+    --teks-redup: #A9BDB0;
+    --garis: #2F5342;
+    --garis-isian: #7F9A8B;
+    --aksi: var(--marka);
+    --aksi-teks: var(--aspal);
+    --peringatan: #FF9B78;
+    --fokus: var(--marka);
+    --lebar-judul: var(--lebar-teduh);
+    --lebar-judul-kecil: 75%;
+    --tebal-judul-kecil: 700;
+    --renggang-judul: 0;
+    /* Huruf sempit boleh lebih tinggi: patokannya sama lebar, bukan sama tinggi. Tidak pernah di bawah 44px. */
+    --judul-2: clamp(3.25rem, 2.4rem + 3.6vw, 6.5rem);
+    --judul-1: clamp(4rem, 20vw, 10rem);
+    --judul-1-panjang: var(--judul-1);
+    --judul-1-rak: clamp(6rem, 32vw, 10rem);           /* hanya judul #koleksi-teduh */
+    background: var(--latar);
+    color: var(--teks);
+  }
+
+  /* Bidang aspal: pita, kaki halaman, toast, ringkasan bayar, navigasi admin. Lebar judul tidak berubah. */
+  [data-suhu="malam"] {
+    --latar: var(--aspal);
+    --teks: var(--kapur);
+    --teks-redup: #A9BDB0;
+    --garis: #39423F;
+    --garis-isian: #7F9A8B;
+    --aksi: var(--marka);
+    --aksi-teks: var(--aspal);
+    --peringatan: #FF9B78;
+    --fokus: var(--marka);
+    background: var(--latar);
+    color: var(--teks);
+  }
+
+  /* Keranjang, checkout, pesanan, admin: begitu uang terlibat, hurufnya berhenti memuai. Warna tidak berubah. */
+  [data-suhu="netral"] {
+    --lebar-judul: var(--lebar-biasa);
+    --lebar-judul-kecil: var(--lebar-biasa);
+    --lebar-sentuh: var(--lebar-biasa);
+    --renggang-judul: -.01em;
+  }
+  @media (min-width: 60rem) { [data-suhu="netral"] { --judul-1: 4.25rem; --judul-1-panjang: 4.25rem; } } /* halaman kerja tidak berteriak */
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { --cepat: .01ms; --sedang: .01ms; --memuai: .01ms; }
+  }
+}

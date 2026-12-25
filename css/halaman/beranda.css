@@ -1,0 +1,139 @@
+/* Hanya untuk #beranda. Awali setiap pemilih dengan [data-halaman="beranda"]. */
+@layer halaman {
+
+  /* ---------- Hero: panas berkumpul di atas, dingin mengendap di bawah ---------- */
+  /* Jarak huruf ke tepi bidang diukur dari hurufnya, bukan dari kotak barisnya. */
+  [data-halaman="beranda"] .hero { display: grid; grid-template-columns: 41% minmax(0, 1fr); grid-template-rows: auto auto auto; background: var(--rimbun); }
+  /* Subgrid, bukan display: contents: h1 harus tetap punya kotak supaya bisa menerima fokus dari router. */
+  [data-halaman="beranda"] .hero-judul { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template: subgrid / subgrid; }
+  [data-halaman="beranda"] .hero-judul.polos { grid-row: 1; display: block; padding: 1.5rem var(--tepi); }
+  [data-halaman="beranda"] .hero-terik { grid-column: 1 / -1; padding: 1.45rem var(--tepi) .75rem; }
+  [data-halaman="beranda"] .hero-terik .judul { display: block; margin-left: -.055em; font-size: 16.2vw; line-height: .95; }
+  [data-halaman="beranda"] .hero-terik .judul > span:last-child { display: block; }
+  [data-halaman="beranda"] .hero-teduh { grid-row: 2; display: flex; align-items: flex-end; overflow: clip; padding: 1.1rem 0 .25rem var(--tepi); }
+  [data-halaman="beranda"] .hero-teduh .judul { display: block; font-size: calc(19.6vw * min(1, 5 / var(--huruf))); line-height: .86; }
+  [data-halaman="beranda"] .hero-teduh .judul > span { display: block; white-space: nowrap; } /* tetap sebaris selama menyusut; lebihnya terpotong bidangnya */
+  [data-halaman="beranda"] .derajat { margin-left: -.02em; font-size: 1.7em; line-height: 0; vertical-align: -.27em; }
+  [data-halaman="beranda"] .hero-foto { grid-column: 2; grid-row: 2; z-index: 1; min-width: 0; }
+  [data-halaman="beranda"] .hero-foto > * { width: 100%; height: clamp(14rem, 100svh - 27.25rem, 28rem); object-fit: cover; object-position: 50% 25%; background: var(--tembok); }
+  [data-halaman="beranda"] .polos ~ .hero-foto { grid-column: 1 / -1; }
+  [data-halaman="beranda"] .hero-ajak { grid-column: 1 / -1; grid-row: 3; display: grid; gap: 1rem; padding: 1rem var(--tepi) 1.25rem; }
+  [data-halaman="beranda"] .hero-ajak p { max-width: 24rem; font-size: var(--teks-besar); line-height: 1.4; }
+  @keyframes beranda-memuai { from { font-stretch: 60%; } }
+  @keyframes beranda-menyusut { from { font-stretch: 70%; } }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-halaman="beranda"] .hero-terik .judul { animation: beranda-memuai var(--memuai) .15s var(--lengkung) backwards; }
+    [data-halaman="beranda"] .hero-teduh .judul { animation: beranda-menyusut var(--memuai) .15s var(--lengkung) backwards; }
+  }
+
+  [data-halaman="beranda"] .jam { padding-block: .75rem; font: 500 .9375rem/1.35 var(--huruf-judul); }
+  [data-halaman="beranda"] .jam b { margin-right: .35rem; font-weight: 800; font-stretch: 150%; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Rak terik: satu besar, empat kecil ---------- */
+  [data-halaman="beranda"] .rak-terik { padding-block: var(--bagian); }
+  [data-halaman="beranda"] .rak-kepala { display: grid; gap: .75rem; margin-bottom: 1.5rem; }
+  [data-halaman="beranda"] .rak-kepala p { max-width: var(--lebar-baca); }
+  [data-halaman="beranda"] .petak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem var(--sela); }
+  [data-halaman="beranda"] .petak .besar { grid-column: 1 / -1; margin-inline: calc(var(--tepi) * -1); }
+  [data-halaman="beranda"] .petak .besar .kartu-teks { padding-inline: var(--tepi); }
+  [data-halaman="beranda"] .rak-terik > .tautan { margin-top: 1.5rem; }
+
+  /* ---------- Rak teduh: daftar harga, bukan kartu ---------- */
+  [data-halaman="beranda"] .rak-teduh { overflow-x: clip; } /* huruf cadangan lebih lebar, sebelum Anybody termuat */
+  [data-halaman="beranda"] .rak-teduh-isi { padding: 1.5rem var(--tepi) 2.5rem; }
+  [data-halaman="beranda"] .rak-teduh .judul { position: relative; margin-top: -4.6rem; font-size: 6.5rem; line-height: .82; }
+  [data-halaman="beranda"] .rak-teduh-isi > p { max-width: 26rem; margin: 1.25rem 0 1rem; }
+  [data-halaman="beranda"] .rak-teduh .tautan { margin-top: 1rem; }
+  /* Huruf diperbesar: harganya turun ke baris sendiri, bukan namanya yang remuk */
+  [data-halaman="beranda"] .rak-teduh .baris-barang { display: flex; flex-wrap: wrap; justify-content: flex-end; row-gap: .25rem; }
+  [data-halaman="beranda"] .rak-teduh .baris-barang .bingkai { flex: none; width: 3.25rem; }
+  [data-halaman="beranda"] .rak-teduh .baris-barang > .bingkai + span { flex: 1 1 min(6.5rem, 100% - 4.25rem); }
+  [data-halaman="beranda"] .rak-teduh .foto-kosong { align-items: flex-start; } /* judul menindih tepi bawahnya */
+
+  /* ---------- Kategori: hanya huruf ---------- */
+  [data-halaman="beranda"] .kategori { position: relative; padding-block: var(--bagian); }
+  [data-halaman="beranda"] .kategori .judul { margin-bottom: 1.5rem; }
+  [data-halaman="beranda"] .kategori ul { border-top: 1px solid var(--garis); }
+  [data-halaman="beranda"] .kategori a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--garis); font: 700 1.75rem/1.15 var(--huruf-judul); text-decoration: none; transition: font-stretch var(--sedang) var(--lengkung); }
+  [data-halaman="beranda"] .kategori small { font-size: 1rem; font-weight: 500; font-stretch: 100%; color: var(--teks-redup); }
+  [data-halaman="beranda"] .kategori .bingkai { display: none; }
+
+  /* ---------- Satu potongan: dua foto menempel, keduanya menghadap pertemuannya ---------- */
+  [data-halaman="beranda"] .potongan { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+  [data-halaman="beranda"] .potongan-teks { grid-column: 1 / -1; padding: 1.5rem var(--tepi) 1.25rem; }
+  [data-halaman="beranda"] .potongan-teks .judul { margin-bottom: .75rem; font-size: var(--judul-2); }
+  [data-halaman="beranda"] .potongan-teks .tautan { margin-top: .5rem; }
+
+  /* ---------- Lookbook: satu foto mendatar ---------- */
+  [data-halaman="beranda"] .hari { position: relative; padding-top: var(--bagian); }
+  [data-halaman="beranda"] .hari .bingkai { aspect-ratio: 1800 / 1519; }
+  [data-halaman="beranda"] .hari-teks { display: grid; justify-items: start; gap: .75rem; padding: 1.5rem var(--tepi) 0; }
+  [data-halaman="beranda"] .hari .judul { font-size: var(--judul-2); }
+
+  /* ---------- Tentang: tulisan memimpin ---------- */
+  [data-halaman="beranda"] .nama { display: grid; gap: 2rem; padding-top: var(--bagian); } /* fotonya berdiri di atas kaki halaman */
+  [data-halaman="beranda"] .nama-teks { display: grid; justify-items: start; gap: 1rem; }
+  [data-halaman="beranda"] .nama .bingkai { width: 60%; justify-self: end; }
+
+  /* 130, bukan 150: "Gaun dan setelan" tetap sebaris, jadi baris di bawahnya tidak loncat */
+  @media (hover: hover) { [data-halaman="beranda"] .kategori a:hover { font-stretch: 130%; } }
+
+  @media (min-width: 60rem) {
+    [data-halaman="beranda"] .hero { grid-template-columns: 30vw minmax(0, 1fr) 22vw; grid-template-rows: minmax(0, 1fr) auto; height: min(46rem, 100svh - 9.2rem); min-height: 36rem; }
+    [data-halaman="beranda"] .hero-terik { grid-column: 2; grid-row: 1 / 3; padding: 3.1rem var(--tepi) 0; }
+    [data-halaman="beranda"] .hero-terik .judul { font-size: min(11.6vw, 25svh - 3.4rem, 12.5rem); line-height: .88; }
+    [data-halaman="beranda"] .hero-terik .judul > span { display: block; }
+    [data-halaman="beranda"] .hero-teduh { grid-column: 3; grid-row: 1 / 3; padding: 0 0 1.1rem 2.1vw; }
+    [data-halaman="beranda"] .hero-teduh .judul { font-size: calc(min(10.6vw, 22svh) * min(1, 5 / var(--huruf))); }
+    [data-halaman="beranda"] .hero-foto { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
+    [data-halaman="beranda"] .hero-foto > * { height: 100%; }
+    /* Di sini kalimat dan tombolnya pindah ke lajur marka */
+    [data-halaman="beranda"] .hero-ajak { grid-column: 2; grid-row: 2; z-index: 1; gap: 1.25rem; padding: 0 var(--tepi) 2.5rem; background: none; color: var(--aspal); --teks: var(--aspal); --aksi: var(--aspal); --aksi-teks: var(--kapur); --fokus: var(--aspal); }
+    [data-halaman="beranda"] .hero-judul.polos { grid-column: 2 / -1; grid-row: 1 / 3; padding-top: 3.1rem; }
+    [data-halaman="beranda"] .polos ~ .hero-foto { grid-column: 1; }
+    [data-halaman="beranda"] .jam { padding-block: .9rem; font-size: 1.0625rem; }
+
+    [data-halaman="beranda"] .rak-kepala { grid-template-columns: 7fr 5fr; align-items: end; gap: 1rem; margin-bottom: 2.5rem; }
+    [data-halaman="beranda"] .petak { grid-template-columns: 6fr 3fr 3fr; gap: 2rem var(--sela); }
+    [data-halaman="beranda"] .petak .besar { grid-column: 1; grid-row: 1 / 3; grid-template-rows: 1fr auto; margin: 0; }
+    [data-halaman="beranda"] .petak .besar .kartu-teks { min-height: calc(.9375rem * 2.6 + .875rem * 1.3 + .2rem); padding: 0; align-content: start; } /* setinggi teks kartu di sebelahnya */
+    [data-halaman="beranda"] .petak .besar .bingkai { aspect-ratio: auto; }
+    [data-halaman="beranda"] .petak .besar .bingkai > * { position: absolute; inset: 0; }
+    [data-halaman="beranda"] .petak .besar:only-child .bingkai { aspect-ratio: var(--rasio-foto); }
+
+    [data-halaman="beranda"] .rak-teduh { display: grid; grid-template-columns: 5fr 7fr; }
+    [data-halaman="beranda"] .rak-teduh-foto .bingkai { height: 100%; min-height: 50rem; aspect-ratio: auto; }
+    [data-halaman="beranda"] .rak-teduh-foto .bingkai > * { position: absolute; inset: 0; }
+    [data-halaman="beranda"] .rak-teduh-isi { display: grid; align-content: end; padding: 6rem max(var(--tepi), calc(100% * 6 / 7 - var(--lebar-isi) / 2 + var(--tepi))) 3rem 0; }
+    [data-halaman="beranda"] .rak-teduh .judul { margin: 0 0 0 -4.5rem; font-size: min(17rem, 18.5vw); line-height: .8; white-space: nowrap; }
+    [data-halaman="beranda"] .rak-teduh-isi > :not(.judul) { margin: 2rem 0 0 1.5rem; }
+    [data-halaman="beranda"] .rak-teduh .baris-barang { font-size: 1.25rem; }
+
+    [data-halaman="beranda"] .kategori { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem; }
+    [data-halaman="beranda"] .kategori .judul { font-size: 3rem; }
+    [data-halaman="beranda"] .kategori a { padding: .8rem 0; font-size: min(3.5rem, 4vw); }
+    [data-halaman="beranda"] .kategori .bingkai { display: block; position: absolute; left: var(--tepi-isi); bottom: 2.5rem; width: min(20rem, 22vw); opacity: 0; pointer-events: none; }
+    [data-halaman="beranda"] .kategori li:is(:hover, :focus-within) .bingkai { opacity: 1; }
+
+    [data-halaman="beranda"] .potongan .bingkai { height: min(52rem, 88svh); aspect-ratio: auto; }
+    [data-halaman="beranda"] .potongan .bingkai > * { object-position: 50% 30%; }
+    [data-halaman="beranda"] .potongan-teks { position: absolute; left: 50%; bottom: 0; width: 34rem; translate: -50% 0; padding: 2rem; }
+    [data-halaman="beranda"] .potongan-teks .judul { font-size: 2.2rem; }
+
+    [data-halaman="beranda"] .hari .bingkai { aspect-ratio: 21 / 9; }
+    [data-halaman="beranda"] .hari .bingkai > * { object-position: 50% 6%; }
+    [data-halaman="beranda"] .hari-teks { position: absolute; right: var(--tepi-isi); bottom: 0; width: min(32rem, 36vw); padding: 2rem 2rem 1.25rem; background: var(--latar); }
+    [data-halaman="beranda"] .hari .judul { font-size: 2.2rem; }
+
+    [data-halaman="beranda"] .nama { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--sela); }
+    [data-halaman="beranda"] .nama-teks { grid-column: 2 / 8; align-content: start; gap: 1.75rem; }
+    [data-halaman="beranda"] .nama .bingkai { grid-column: 10 / 13; width: 100%; margin-top: 9rem; }
+  }
+  @media (min-width: 78rem) {
+    [data-halaman="beranda"] .rak-teduh-isi { grid-template-columns: 18.5rem minmax(0, 40rem); column-gap: 2rem; }
+    [data-halaman="beranda"] .rak-teduh .judul { grid-column: 1 / -1; }
+    [data-halaman="beranda"] .rak-teduh-isi > :not(.judul) { margin-top: 3rem; }
+    [data-halaman="beranda"] .rak-teduh-isi > .rak-teduh-daftar { margin-left: 0; }
+    [data-halaman="beranda"] .hero-ajak { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem; }
+    [data-halaman="beranda"] .hero-ajak .tombol { padding-inline: 1.25rem; } }
+}

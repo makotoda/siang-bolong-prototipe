@@ -1,0 +1,24 @@
+/* Hanya untuk #kontak. Satu layar, tanpa foto: huruf yang memimpin. */
+@layer halaman {
+  [data-halaman="kontak"] {
+    .kontak { display: grid; gap: 1.75rem; padding-block: 2rem 0; }
+    .kontak-atas { display: grid; gap: 1rem; }
+    .kontak-atas p { max-width: 26rem; }
+    .kontak-wa { display: grid; gap: .6rem; }
+    .kontak-jam { display: grid; gap: .5rem; }
+    .kontak-jam .judul { font-variant-numeric: tabular-nums; }
+    .kontak-baris { border-top: 1px solid var(--garis); padding-bottom: 2.5rem; }
+    .kontak-baris a { display: flex; align-items: center; min-height: 4rem; border-bottom: 1px solid var(--garis); font: 800 clamp(1.375rem, 7.4vw, 2rem)/1.1 var(--huruf-judul); letter-spacing: -.01em; text-decoration: none; transition: font-stretch var(--sedang) var(--lengkung); }
+    @media (hover: hover) { .kontak-baris a:hover { font-stretch: var(--lebar-sentuh); } }
+
+    @media (min-width: 60rem) {
+      .kontak { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 2.5rem var(--sela); padding-top: 4rem; }
+      .kontak-atas { grid-column: 1 / 8; gap: 2rem; }
+      .kontak-wa { grid-column: 1 / 8; justify-items: start; }
+      .kontak-jam { grid-column: 9 / -1; grid-row: 1 / 3; align-content: start; gap: 1rem; }
+      .kontak-jam .judul { font-size: min(var(--judul-2), 4.4vw); line-height: 1.05; }
+      .kontak-baris { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); column-gap: var(--sela); margin-top: 1rem; padding-bottom: 4rem; }
+      .kontak-baris a { min-height: 5rem; }
+    }
+  }
+}
