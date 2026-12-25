@@ -29,6 +29,7 @@
     --huruf-judul: 'Anybody', 'Arial Narrow', sans-serif;  /* judul, harga, tombol, label */
     --huruf-isi: 'Literata', Georgia, serif;               /* kalimat */
     --lebar-terik: 150%;  /* memuai */
+    --lebar-nama: 118%;   /* logo dan nama barang: berdiri sendiri, 150% terbaca seperti huruf ditarik */
     --lebar-biasa: 100%;
     --lebar-teduh: 50%;   /* menyusut */
     --lebar-judul: var(--lebar-terik);

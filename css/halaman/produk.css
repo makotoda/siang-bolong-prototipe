@@ -10,7 +10,7 @@
 
   [data-halaman="produk"] .beli { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem var(--tepi) 0; }
   [data-halaman="produk"] .beli-atas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; } /* harga turun sendiri bila tidak muat */
-  [data-halaman="produk"] .nama { font-size: 1.75rem; }
+  [data-halaman="produk"] .nama { font-size: 2rem; font-stretch: var(--lebar-nama); }
   [data-halaman="produk"] .nama.panjang { flex-basis: 100%; font-size: 1.375rem; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.15; }
   [data-halaman="produk"] .beli-atas .harga { font-size: 1.375rem; line-height: 1.2; }
   [data-halaman="produk"] .deskripsi { flex-basis: 100%; margin-top: .75rem; max-width: var(--lebar-baca); }
@@ -23,7 +23,7 @@
   [data-halaman="produk"] .dialog-isi caption b { font-size: var(--judul-4); }
   [data-halaman="produk"] .dialog-isi > .cara-ukur { margin-block: 1.5rem 1rem; }
 
-  [data-halaman="produk"] [data-suhu="teduh"] .nama:not(.panjang) { font-size: 3.5rem; line-height: .9; }
+  [data-halaman="produk"] [data-suhu="teduh"] .nama:not(.panjang) { font-size: 3.5rem; font-stretch: var(--lebar-teduh); line-height: .9; }
 
   /* Ruang bilah gulir di samping dialog ikut gelap: di luar jangkauan ::backdrop, warnanya disamakan */
   html:has([data-halaman="produk"] dialog:modal) { background: color-mix(in srgb, var(--aspal) 60%, var(--kapur)); }
